@@ -7,7 +7,7 @@ const { successResponse, errorResponse } = require("../utils/responseFormatter")
 const getRoles = async (req, res) => {
   try {
     const { id } = req.query;
-
+    console.log("id", id);
     if (id) {
       const role = await roleService.findById(id);
       if (!role) {
