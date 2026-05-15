@@ -6,6 +6,13 @@ const sequelize = require("./config/db");
 const routes = require("./routes");
 const { swaggerUi, swaggerSpec } = require("./config/swagger");
 
+// Register models so associations + sync pick them up
+require("./models/Role");
+require("./models/User");
+require("./models/Campaign");
+require("./models/Template");
+require("./models/Contact");
+
 const app = express();
 
 // Test the database connection
@@ -18,8 +25,11 @@ sequelize
     console.error("Unable to connect to the database:", err);
   });
 
-// Sync models with the database
-sequelize.sync();
+// Sync models with the database (alter=true updates existing tables in dev)
+sequelize
+  .sync({ alter: process.env.NODE_ENV === "development" })
+  .then(() => console.log("Sequelize sync complete."))
+  .catch((err) => console.error("Sequelize sync error:", err));
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
